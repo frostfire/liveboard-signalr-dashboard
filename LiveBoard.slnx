@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/LiveBoard.Api/LiveBoard.Api.csproj" />
+    <Project Path="src/LiveBoard.Contracts/LiveBoard.Contracts.csproj" />
+    <Project Path="src/LiveBoard.Infrastructure/LiveBoard.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/LiveBoard.Api.Tests/LiveBoard.Api.Tests.csproj" />
+  </Folder>
+</Solution>
