@@ -15,6 +15,18 @@ builder.Services.AddOptions<JwtOptions>()
     .ValidateOnStart();
 
 builder.Services.AddSignalR();
+builder.Services.AddCors(options =>
+{
+    var origins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? [];
+
+    options.AddDefaultPolicy(policy =>
+    {
+        policy.WithOrigins(origins)
+            .AllowAnyHeader()
+            .AllowAnyMethod()
+            .AllowCredentials();
+    });
+});
 builder.Services.AddAuthorization();
 builder.Services
     .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
@@ -84,6 +96,7 @@ app.MapPost("/auth/demo-token", (DemoTokenRequest request, IConfiguration config
     return Results.Ok(new DemoTokenResponse(tokenValue, expires));
 }).AllowAnonymous();
 
+app.UseCors();
 app.UseAuthentication();
 app.UseAuthorization();
 
