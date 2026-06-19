@@ -32,10 +32,14 @@ Two things the ingress must get right for SignalR:
 
 - **WebSockets** must be allowed to upgrade and stay open; without that, SignalR falls back to
   slower transports or fails outright.
-- **Sticky sessions are *not* required.** Because the Redis backplane fans messages across
-  instances, a client can reconnect to any replica and still receive every event for its
-  rooms. That's the whole point of the backplane — don't add stickiness to work around a
-  problem it already solves.
+- **Sticky sessions (cookie affinity) are required** with more than one replica. The client
+  negotiates a connection, and the negotiate plus the transport connection that follows must
+  land on the same pod — the handshake is stateful. So the ingress pins each connection to a
+  pod with a session cookie. The Redis backplane is a separate concern: it's what lets a
+  message published on one pod reach clients on another, and what lets a client **reconnect to
+  any pod** and resume its rooms. Sticky handles one connection's lifetime; the backplane
+  handles delivery across pods and reconnection. (Azure SignalR Service, or a WebSockets-only
+  client that skips negotiation, would remove the sticky requirement — this demo uses neither.)
 
 TLS terminates at the ingress; the API trusts the forwarded protocol so it runs correctly
 behind it.

@@ -38,9 +38,11 @@ for the backplane, presence, and the recovery streams, separated by key/channel 
 
 ## Consequences
 
-- LiveBoard scales horizontally by changing a replica count; no sticky sessions are needed,
-  because any instance can deliver any room's messages. Reconnecting to a different instance
-  Just Works.
+- LiveBoard scales horizontally by changing a replica count: any instance can deliver any
+  room's messages, and a client that drops can reconnect to a different instance and resume.
+  Within a single connection's lifetime the handshake is stateful, so multi-replica still
+  needs **sticky sessions** (cookie affinity) at the ingress to pin negotiate + transport to
+  one pod; the backplane covers everything across pods. (See [demo-hosting.md](../demo-hosting.md).)
 - Redis becomes a hard dependency in multi-instance mode and a single point of failure for
   real-time delivery. For a demo that's an acceptable, clearly-scoped trade; a production
   deployment would run Redis with appropriate availability.
