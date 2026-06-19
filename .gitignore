@@ -9,6 +9,7 @@ node_modules/
 dist/
 web/node_modules/
 web/dist/
+web/test-results/
 
 # Environment & secrets (template only)
 .env

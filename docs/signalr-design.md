@@ -1,6 +1,10 @@
 # TODO(claude)
 
 - Typed hubs
-- Groups
+- `CaseHub<ICaseClient>`
+- `/hubs/cases`
+- Groups: `org-{orgId}:case-{caseId}`
+- String `eventId` / `lastEventId` cursors
 - User-targeted messages
 - Authorization
+- Presence methods on `CaseHub`

@@ -50,7 +50,7 @@ public sealed class AuthHandshakeTests
     private static HubConnection CreateConnection(WebApplicationFactory<Program> factory, string? accessToken)
     {
         return new HubConnectionBuilder()
-            .WithUrl(new Uri(factory.Server.BaseAddress, "/hubs/connection"), options =>
+            .WithUrl(new Uri(factory.Server.BaseAddress, "/hubs/cases"), options =>
             {
                 options.HttpMessageHandlerFactory = _ => factory.Server.CreateHandler();
 
