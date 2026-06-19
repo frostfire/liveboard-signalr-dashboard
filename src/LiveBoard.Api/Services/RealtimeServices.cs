@@ -98,7 +98,9 @@ public sealed class InMemoryRecoveryStore(int maxEvents = 500) : IRecoveryStore
 
     public Task<string> AppendAsync(CaseRealtimeEvent realtimeEvent, CancellationToken cancellationToken)
     {
-        var eventId = $"{DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()}-{Interlocked.Increment(ref sequence)}";
+        // Zero-pad the sequence so ordinal string comparison matches chronological order
+        // even for multiple events within the same millisecond (e.g. "-09" sorts before "-10").
+        var eventId = $"{DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()}-{Interlocked.Increment(ref sequence):D19}";
         var stored = realtimeEvent with
         {
             EventId = eventId,
